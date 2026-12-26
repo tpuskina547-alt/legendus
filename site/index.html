@@ -386,10 +386,25 @@
 <script>
   ['click', 'auxclick'].forEach(function (type) {
     window.addEventListener(type, function (e) {
-      if (e.target.closest('a[href="https://discord.gg/W6cxGTbsJh"], a[href="https://www.youtube.com/@executiveclap"]')) return;
+      if (e.target.closest('#legchat, a[href="https://discord.gg/W6cxGTbsJh"], a[href="https://www.youtube.com/@executiveclap"]')) return;
       e.preventDefault();
       e.stopImmediatePropagation();
     }, true);
+  });
+</script>
+<style>
+  #legchat { position: fixed; right: 16px; bottom: 16px; z-index: 100000; text-align: right; }
+  #legchat iframe { display: none; width: min(340px, calc(100vw - 32px)); height: min(450px, 70vh); border: 0; margin-bottom: 8px; }
+  #legchat.open iframe { display: block; }
+  #legchat button { pointer-events: auto !important; cursor: pointer !important; padding: 12px 20px; border: 0; border-radius: 24px; background: #86001a; color: #fff; font-size: 16px; }
+</style>
+<div id="legchat" data-lenis-prevent>
+  <iframe src="https://www5.cbox.ws/box/?boxid=970275&boxtag=dKjmRa" allow="autoplay" title="Чат"></iframe>
+  <button type="button">Чат</button>
+</div>
+<script>
+  document.querySelector('#legchat button').addEventListener('click', function () {
+    document.getElementById('legchat').classList.toggle('open');
   });
 </script>
 </body>
